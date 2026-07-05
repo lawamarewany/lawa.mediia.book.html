@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawa Media | Premium Automotive Media & Car Recording</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #141416;
+            --primary-color: #ff3e3e; /* Racing Red Accent */
+            --text-color: #b1b1b7;
+            --text-light: #ffffff;
+            --border-color: #262629;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* Typography Hierarchy */
+        h1, h2, h3, h4, .logo, .cta-btn, .nav-links a {
+            font-family: 'Arial Black', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.95)), url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #cc2424;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 4rem;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--surface-color);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Work Showcase Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .portfolio-card video {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background-color: #000;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h4 {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .portfolio-info p {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            padding: 3.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 0.4rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h3 {
+            color: var(--text-light);
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            font-weight: 900;
+            margin: 1.5rem 0;
+            letter-spacing: -1px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: normal;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0 3rem 0;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: "//";
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .pricing-card .cta-btn {
+            margin-top: auto;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 4rem 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Lawa <span>Media</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Our Work</a></li>
+                <li><a href="#pricing">Rates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-btn" style="padding: 0.5rem 1.5rem; font-size: 0.8rem; border-radius: 6px;">Book Shoot</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Capture The <span>Motion</span></h1>
+        <p>Premium automotive videography, high-fidelity exhaust sound recording, and cinematic rolling shots based in Iraq.</p>
+        <a href="#pricing" class="cta-btn">View Shoot Packages</a>
+    </section>
+
+    <section id="services" class="container">
+        <h2 class="section-title">What We <span>Deliver</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Cinematic Rollers</h3>
+                <p>High-speed, dynamic tracking shots that capture your car's stance and motion perfectly on the road.</p>
+            </div>
+            <div class="service-card">
+                <h3>Exhaust Audio Capture</h3>
+                <p>Dedicated external microphone setups to record clean, crisp engine revs, turbo spool, and exhaust notes without wind distortion.</p>
+            </div>
+            <div class="service-card">
+                <h3>Social Reels & Edits</h3>
+                <p>Fast-paced, perfectly synchronized video editing tailored directly for Instagram Reels and TikTok trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Work Section -->
+    <section id="work" style="background-color: #09090b; border-top: 1px solid var(--border-color); padding: 6rem 0;">
+        <div class="container" style="padding-top: 0; padding-bottom: 0;">
+            <h2 class="section-title">Recent <span>Runs</span></h2>
+            <div class="portfolio-grid">
+                
+                <!-- Video Example 1 -->
+                <div class="portfolio-card">
+                    <video autoplay loop muted playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a-highway-at-sunset-40118-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="portfolio-info">
+                        <h4>Highway Chase Run</h4>
+                        <p>// High-Speed Tracking & Stance Alignment</p>
+                    </div>
+                </div>
+
+                <!-- Video Example 2 -->
+                <div class="portfolio-card">
+                    <video autoplay loop muted playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-headlights-of-a-car-driving-at-night-41584-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="portfolio-info">
+                        <h4>Midnight Exhaust Recording</h4>
+                        <p>// Isolated Microphones • Pure Turbo Tone</p>
+                    </div>
+                </div>
+
+                <!-- Video Example 3 -->
+                <div class="portfolio-card">
+                    <video autoplay loop muted playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-neon-light-reflections-on-a-wet-car-41583-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="portfolio-info">
+                        <h4>City Center Rollout</h4>
+                        <p>// 4K Color Grade & Reels Trend Edit</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" style="background-color: #0f0f11; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h2 class="section-title">Recording <span>Rates</span></h2>
+            <div class="pricing-grid">
+                
+                <!-- Package 1 -->
+                <div class="pricing-card">
+                    <h3>Street Roller Run</h3>
+                    <div class="price">45,000 <span>IQD</span></div>
+                    <p>Perfect for a quick, high-speed clip of your vehicle in motion.</p>
+                    <ul class="pricing-features">
+                        <li>Dedicated Car-to-Car Rolling Session</li>
+                        <li>High-Definition Smooth Motion Tracking</li>
+                        <li>1 Short Instagram Reel with Crisp Audio Clip</li>
+                        <li>Digital Delivery within 48 Hours</li>
+                    </ul>
+                    <a href="#contact" class="cta-btn">Book Basic</a>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="pricing-card featured">
+                    <div class="badge">Best Value</div>
+                    <h3>The Motion Feature</h3>
+                    <div class="price">125,000 <span>IQD</span></div>
+                    <p>The ultimate dynamic movement and sound package for your build.</p>
+                    <ul class="pricing-features">
+                        <li>Full Multi-Angle Highway/Street Tracking</li>
+                        <li>External Exhaust Microphones (Wind-Isolated)</li>
+                        <li>Capture of Turbo Spools, Revs & Flybys</li>
+                        <li>1 Premium 4K Cinematic Reel / TikTok Edit</li>
+                    </ul>
+                    <a href="#contact" class="cta-btn">Lock Package</a>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="pricing-card">
+                    <h3>Squad Tracking Day</h3>
+                    <div class="price">295,000 <span>IQD</span></div>
+                    <p>Tailor-made for cruises, multiple builds, or entire club rollouts.</p>
+                    <ul class="pricing-features">
+                        <li>Up to 4 Hours of Mobile Recording Runs</li>
+                        <li>Individual Rolling Action for Every Car</li>
+                        <li>Group Sequence and Chase-Car Media Capture</li>
+                        <li>Full Event Recap Montage Video (1-2 Mins)</li>
+                    </ul>
+                    <a href="#contact" class="cta-btn">Book Squad Crew</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container" style="text-align: center;">
+        <h2 class="section-title">Ready to <span>Roll?</span></h2>
+        <p style="margin-bottom: 2.5rem; font-size: 1.1rem; font-weight: 300;">Spaces fill up fast for weekend golden-hour tracking sessions. Send a message to secure your date.</p>
+        <a href="https://www.instagram.com/lawa.mediia/" target="_blank" class="cta-btn" style="background-color: transparent; color: var(--text-light); border: 2px solid var(--primary-color);">Send DM on Instagram</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lawa Media. Built for car enthusiasts.</p>
+        <p>Book directly via Instagram <a href="https://www.instagram.com/lawa.mediia/" target="_blank" class="social-link">@lawa.mediia</a></p>
+    </footer>
+
+</body>
+</html>
